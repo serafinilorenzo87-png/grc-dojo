@@ -1,0 +1,21 @@
+{
+  "format": "grcdojo-runtime",
+  "pyodide": {
+    "version": "314.0.8",
+    "index": "pyodide/"
+  },
+  "engine": {
+    "archive": "engine/grcdojo-0.1.0-bytecode-cpython-314.zip",
+    "format": "bytecode",
+    "version": "0.1.0"
+  },
+  "packs": [
+    {
+      "id": "lowmere-demo",
+      "title": "Lowmere Agency, demo",
+      "version": "0.4.2",
+      "content_hash": "sha256:c47d6e00dd6612a0d19defb3cac2a51ca30352cbf6a8244e27b08a0a34a66be3",
+      "file": "packs/lowmere-demo.json"
+    }
+  ]
+}
