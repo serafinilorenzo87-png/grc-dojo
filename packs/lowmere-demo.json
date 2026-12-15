@@ -1540,7 +1540,7 @@
             "team": "asset.team",
             "why": "Connecting the console to Lowmere ID and testing it with the six administrators is a big story."
           },
-          "explanation": "Not every missing control is unacceptable. With the console reachable only from two workstations, the real score is within the appetite for payments. The risk owner, not the ISO or the CISO, signs a time-limited acceptance, with the integration planned.",
+          "explanation": "Not every missing control is unacceptable. With the console reachable only from two workstations, the score is within the appetite for payments. The risk owner, not the ISO or the CISO, signs a time-limited acceptance, with the integration planned.",
           "impact": {
             "aspects": [
               "confidentiality",
@@ -1595,7 +1595,7 @@
               "at": "§4",
               "ref": "policy/acceptance"
             },
-            "why": "The real score is within the appetite for payments, so the risk owner may accept it, for at most twelve months and with an end date; here a few months until the integration ships. Pulling the integration forward is also right if a team has room."
+            "why": "The score is within the appetite for payments, so the risk owner may accept it, for at most twelve months and with an end date; here a few months until the integration ships. Pulling the integration forward is also right if a team has room."
           }
         },
         "ladder": "ladder/acceptance-request",
@@ -1661,7 +1661,7 @@
             ]
           }
         },
-        "version": 1,
+        "version": 2,
         "wordings": [
           {
             "id": "form-style",
@@ -2205,7 +2205,7 @@
             "team": "asset.team",
             "why": "A library update with a regression test fits in one story for the team that builds the asset."
           },
-          "explanation": "A known flaw in a component on an internet-facing system. The tester's \"High\" is on the tester's scale; the real score comes from Lowmere's matrix and the asset's classification. The fix is an update by the team that builds the system, owned by the asset's risk owner, due within the patch window for that score.",
+          "explanation": "A known flaw in a component on an internet-facing system. The tester's \"High\" is on the tester's scale; Lowmere's score comes from its matrix and the asset's classification. The fix is an update by the team that builds the system, owned by the asset's risk owner, due within the patch window for that score.",
           "impact": {
             "aspects": [
               "confidentiality",
@@ -2268,7 +2268,7 @@
               "ref": "policy/patch"
             },
             "vendor_fix": true,
-            "why": "A vendor fix exists and the system faces the internet, so Lowmere's patch policy bars accepting it, even when the real score is within the appetite: it is fixed within the window, or the function is switched off until then."
+            "why": "A vendor fix exists and the system faces the internet, so Lowmere's patch policy bars accepting it, even when the score is within the appetite: it is fixed within the window, or the function is switched off until then."
           }
         },
         "ladder": "ladder/pentest-finding",
@@ -2362,7 +2362,7 @@
             ]
           }
         },
-        "version": 2,
+        "version": 3,
         "wordings": [
           {
             "id": "report-style",
@@ -2756,7 +2756,7 @@
               "ref": "policy/appetite"
             },
             "vendor_fix": true,
-            "why": "The real score is within the appetite for availability, and the system is internal, so the patch policy does not bar acceptance: the risk owner may accept it, or the update ships within the window. Patching tonight because of the scanner's label is not needed."
+            "why": "The score is within the appetite for availability, and the system is internal, so the patch policy does not bar acceptance: the risk owner may accept it, or the update ships within the window. Patching tonight because of the scanner's label is not needed."
           }
         },
         "ladder": "ladder/scan-result",
@@ -2765,7 +2765,7 @@
         "reason_options": [
           {
             "id": "update-in-window",
-            "text": "Install the fixed version within the patch window for its real score.",
+            "text": "Install the fixed version within the patch window for its score.",
             "treatment": "mitigate"
           },
           {
@@ -2775,7 +2775,7 @@
           },
           {
             "id": "within-appetite",
-            "text": "The real score is within the appetite; the risk owner accepts it until the next regular update.",
+            "text": "The score is within the appetite; the risk owner accepts it until the next regular update.",
             "treatment": "accept"
           },
           {
@@ -2818,7 +2818,7 @@
             ]
           }
         },
-        "version": 1,
+        "version": 2,
         "wordings": [
           {
             "id": "scanner-style",
@@ -3162,6 +3162,14 @@
               "ref": "policy/patch"
             },
             "text": "At Lowmere, the remediation window depends on the band and on whether the system faces the internet."
+          },
+          {
+            "basis": "org-policy",
+            "source": {
+              "at": "§4",
+              "ref": "policy/risk-method"
+            },
+            "text": "At Lowmere, the band that sets the window is the one of the score the ISO assesses."
           }
         ],
         "id": "kc/deadline",
@@ -3368,6 +3376,14 @@
               "ref": "policy/patch"
             },
             "text": "At Lowmere, the band of the score sets how long a weakness may stay open."
+          },
+          {
+            "basis": "org-policy",
+            "source": {
+              "at": "§4",
+              "ref": "policy/risk-method"
+            },
+            "text": "At Lowmere, the score the ISO assesses sets the treatment, the signature level of an acceptance and the remediation window."
           }
         ],
         "id": "kc/risk-matrix",
@@ -5027,7 +5043,7 @@
             "card": "kc/treatment",
             "decision": "treatment",
             "exercise": "incident",
-            "hint": "Compare the score that fits, from its low end to its high end, with the risk appetite for this kind of damage; at Lowmere a score of 20 or more is Very high. Look at what each option would leave behind.",
+            "hint": "Compare your score from the last step with the risk appetite for this kind of damage; at Lowmere a score of 20 or more is Very high. Look at what each option would leave behind.",
             "kind": "exercise",
             "rules": [
               "m2.treatment.choice",
@@ -5218,7 +5234,7 @@
             "title": "Rate the risk"
           },
           {
-            "ask": "Is this risk within Lowmere's risk appetite?",
+            "ask": "Take a score of 12 (High), the middle of the range that fits this finding. Is it within Lowmere's risk appetite?",
             "basis": "org-policy",
             "card": "kc/appetite",
             "decision": "choice",
@@ -6475,7 +6491,7 @@
               },
               {
                 "basis": "org-policy",
-                "explain": "Accepting does not fit: {{score_vs_appetite}}, and at {{true_score}} ({{true_band}}) nobody may sign an acceptance. Fitting: {{accepted_treatments}}.",
+                "explain": "Accepting does not fit: {{score_vs_appetite}}, and at that score nobody may sign an acceptance. Fitting: {{accepted_treatments}}.",
                 "source": {
                   "at": "§4",
                   "ref": "policy/acceptance"
@@ -6505,7 +6521,7 @@
                 ]
               },
               {
-                "explain": "Accepting does not fit this finding, even though {{score_vs_appetite}}. Fitting: {{accepted_treatments}}.",
+                "explain": "Accepting does not fit this finding, even within the appetite: {{score_vs_appetite}}. Fitting: {{accepted_treatments}}.",
                 "when": [
                   "treatment_is:accept"
                 ]
@@ -6700,10 +6716,10 @@
             "id": "m2.due.sla",
             "kind": "award",
             "learn_more": "kc/deadline",
-            "miss": "Due {{due}}; the window for {{true_band}} on {{exposure}} is {{sla_days}} working days (latest {{due_by}}).",
+            "miss": "Due {{due}}, after the window of {{sla_days}} working days on {{exposure}} (latest {{due_by}}), set by {{judged}}.",
             "misses": [
               {
-                "explain": "No due date was set. The window for {{true_band}} on {{exposure}} is {{sla_days}} working days (latest {{due_by}}).",
+                "explain": "No due date was set. The window on {{exposure}} is {{sla_days}} working days (latest {{due_by}}), set by {{judged}}.",
                 "when": [
                   "not:due_set"
                 ]
@@ -6715,7 +6731,7 @@
             },
             "tiers": [
               {
-                "explain": "Due {{due}}: inside the {{sla_days}}-working-day window for {{true_band}} on {{exposure}} (latest {{due_by}}).",
+                "explain": "Due {{due}}: inside the window of {{sla_days}} working days on {{exposure}} (latest {{due_by}}), set by {{judged}}.",
                 "points": 7,
                 "when": [
                   "due_within:sla"
@@ -7007,7 +7023,7 @@
             },
             "tiers": [
               {
-                "explain": "Nobody may accept this risk: {{score_vs_appetite}}, and at {{true_score}} ({{true_band}}) no one may sign an acceptance; it is mitigated or avoided. This finding scores at most {{cap}} points.",
+                "explain": "Nobody may accept this risk: {{score_vs_appetite}}, and at that score no one may sign an acceptance; it is mitigated or avoided. This finding scores at most {{cap}} points.",
                 "when": [
                   "treatment_is:accept",
                   "not:acceptable"
@@ -7872,9 +7888,9 @@
           },
           {
             "id": "policy/risk-method",
-            "summary": "§2: risks are scored on a 5x5 matrix, likelihood times impact. Impact comes from the asset's classification, not from a tester's or scanner's label. §3: a risk is treated in one of four ways: mitigate, accept, transfer or avoid.",
+            "summary": "§2: risks are scored on a 5x5 matrix, likelihood times impact. Impact comes from the asset's classification, not from a tester's or scanner's label. §3: a risk is treated in one of four ways: mitigate, accept, transfer or avoid. §4: the score the ISO assesses sets the treatment, the signature level of an acceptance and the remediation window.",
             "title": "Lowmere risk method",
-            "version": "1.1"
+            "version": "1.2"
           },
           {
             "id": "policy/appetite",
@@ -8211,11 +8227,11 @@
       ]
     }
   },
-  "content_hash": "sha256:c47d6e00dd6612a0d19defb3cac2a51ca30352cbf6a8244e27b08a0a34a66be3",
+  "content_hash": "sha256:14117c06668fc009afc73abc686ae66b05fb097de0c20691d0f665df30da20e6",
   "engine": "0.1.0",
   "format": "grcdojo-pack",
   "id": "lowmere-demo",
   "schema_version": 1,
   "title": "Lowmere Agency, demo",
-  "version": "0.4.2"
+  "version": "0.5.0"
 }
